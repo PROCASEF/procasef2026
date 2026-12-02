@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bureaux fonciers communaux – Niveau d'opérationnalisation</title>
+
+  <!-- Leaflet (installé localement par fetch_leaflet.py, sinon repli sur le CDN) -->
+  <link rel="stylesheet" href="lib/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__brand">
+    <span class="brand-mark" aria-hidden="true">PROCASEF</span>
+    <span class="brand-sub">Projet Cadastre et Sécurisation Foncière</span>
+  </div>
+  <div class="topbar__title">
+    <h1>Bureaux fonciers communaux</h1>
+    <p class="topbar__subtitle">Niveau d'opérationnalisation</p>
+    <p class="topbar__meta" id="meta"></p>
+  </div>
+  <div class="topbar__gov">République du Sénégal<br>Ministère des Finances<br>et du Budget</div>
+</header>
+
+<main class="layout">
+  <section class="map-wrap" aria-label="Carte">
+    <div id="map"></div>
+
+    <div class="map-tools">
+      <input id="search" list="communes-list" type="search" placeholder="Rechercher une commune…" autocomplete="off">
+      <datalist id="communes-list"></datalist>
+      <button id="reset" type="button" title="Revenir à la vue d'ensemble">⤢ Vue d'ensemble</button>
+    </div>
+
+    <div class="legend" id="legend" aria-label="Légende"></div>
+  </section>
+
+  <aside class="panel" aria-label="Tableau de bord">
+    <h2 class="panel__title">Bilan national</h2>
+    <div class="kpis" id="kpis"></div>
+
+    <h2 class="panel__title">Situation par grappe</h2>
+    <div class="table-wrap">
+      <table class="grappes" id="grappes">
+        <thead>
+          <tr><th>Grappe</th><th title="Communes">Com.</th><th class="c-ok" title="Opérationnelles">Opér.</th>
+              <th class="c-part" title="Partiellement opérationnelles">Part.</th>
+              <th class="c-ko" title="Non opérationnelles">Non op.</th>
+              <th class="c-nc" title="Bureaux non construits">Non c.</th></tr>
+        </thead>
+        <tbody></tbody>
+        <tfoot></tfoot>
+      </table>
+    </div>
+    <p class="hint">Cliquez sur une grappe pour zoomer et filtrer la carte.</p>
+
+    <h2 class="panel__title">Les 7 critères d'opérationnalisation</h2>
+    <div class="criteres" id="criteres"></div>
+  </aside>
+</main>
+
+<!-- Repli CDN si lib/leaflet n'a pas été téléchargé -->
+<script src="lib/leaflet/leaflet.js"></script>
+<script>
+  if (!window.L) {
+    console.warn("lib/leaflet introuvable : repli sur le CDN (lancez fetch_leaflet.py pour l'installer en local).");
+    var css = document.createElement('link'); css.rel = 'stylesheet';
+    css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(css);
+    document.write('<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"><\/script>');
+  }
+</script>
+
+<!-- Données (générées par data/prepare_data.py) -->
+<script src="data/communes.js"></script>
+<script src="data/grappes.js"></script>
+<script src="data/stats.js"></script>
+
+<script src="js/app.js"></script>
+</body>
+</html>
